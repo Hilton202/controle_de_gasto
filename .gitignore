@@ -1,3 +1,2 @@
-/node_modules/
-/lib/
-.bsb.lock
+node_modules
+dist
