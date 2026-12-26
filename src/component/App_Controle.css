@@ -1,194 +1,167 @@
-/* Estilos Gerais e Responsividade */
+/* Controle de Gastos — design system */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --text: #0f1c2e;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(15,28,46,.06), 0 8px 24px rgba(15,28,46,.06);
+}
+body.tema-escuro {
+  --bg: #0b1220;
+  --surface: #131e30;
+  --surface-2: #0f1929;
+  --text: #e8eef7;
+  --muted: #94a3b8;
+  --border: #22314a;
+  --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f2f5;
-  color: #333;
-  margin: 0;
-  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0; padding: 0;
+  transition: background .25s, color .25s;
 }
 
-.app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
+.app-container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
 
+/* Cabeçalho */
 .header {
-  text-align: center;
-  padding: 20px 0;
-  color: #007bff;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.header h1 {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 800;
+  letter-spacing: -.02em; margin: 0;
+  background: linear-gradient(90deg, var(--primary), #0891b2);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
+/* Grade de cards */
 .main-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-  align-items: flex-start;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: start;
 }
+.resumo-card, .assistente-card, .evolucao-card { grid-column: 1 / -1; }
 
 .section-card {
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
-  flex: 1 1 300px; /* Faz com que os cards se ajustem e quebrem a linha */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
 }
-.delete-button {
-  color: white;
-  background-color: #dc3545;
-  width: 80px;
-  border: none; /* Adicionado para um visual mais limpo */
-  border-radius: 5px; /* Adicionado para um visual mais moderno */
-  cursor: pointer; /* Garante que o cursor mude ao passar o mouse */
-  transition: 0.4s ease-in-out; /* Adicionado a unidade 's' e a função de timing para um efeito mais suave */
-}
+.section-card h3 { margin: 0 0 16px; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+.section-card h4 { margin: 0 0 12px; font-size: .92rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 
-.delete-button:hover {
- /*transform: scale(0.85);  Aumenta um pouco no hover */
- box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.4);
-}
-.delete-button:active{
-  transform: scale(0.95); /* Diminui a escala ao clicar */
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra mais sutil ao clicar */
-}
-.section-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-/* Estilos para o Salário */
-.salario-input-group {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
+/* Campos e botões */
 .input-field {
-  flex-grow: 1;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
+  width: 100%; padding: 11px 14px; margin-bottom: 12px;
+  font: inherit; font-size: .95rem; color: var(--text);
+  background: var(--surface-2);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  outline: none; transition: border-color .15s, box-shadow .15s;
 }
+.input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.input-field:disabled { opacity: .55; }
 
 .btn {
-  padding: 10px 15px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  color: white;
-  font-weight: bold;
+  font: inherit; font-weight: 600; font-size: .92rem;
+  padding: 11px 18px; border: none; border-radius: 10px;
+  cursor: pointer; transition: transform .1s, background .15s, box-shadow .15s;
+  white-space: nowrap;
 }
-
-.btn-save {
-  background-color: #28a745;
+.btn:active { transform: scale(.97); }
+.btn-add, .btn-save { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.3); }
+.btn-add:hover, .btn-save:hover { background: var(--primary-dark); }
+.btn-add { width: 100%; }
+.btn-edit { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); }
+.btn-edit:hover { border-color: var(--primary); color: var(--primary); }
+.delete-button {
+  background: transparent; color: var(--danger);
+  border: 1.5px solid transparent; padding: 6px 12px; font-size: .85rem;
 }
+.delete-button:hover { border-color: var(--danger); background: rgba(220,38,38,.07); }
 
-.btn-edit {
-  background-color: #ffc107;
-}
-
-.salario-info {
-  margin-top: 15px;
-}
-
+/* Salário */
+.salario-input-group { display: flex; gap: 10px; }
+.salario-input-group .input-field { margin-bottom: 0; }
+.salario-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .info-item {
-  font-size: 1.1rem;
-  margin: 8px 0;
-  display: flex;
-  justify-content: space-between;
+  margin: 0; padding: 14px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
 }
+.info-item strong { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.info-item span { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
+.info-item.positivo span { color: var(--success); }
+.info-item.negativo span { color: var(--danger); }
 
-.positivo {
-  color: #28a745;
-}
+/* Resumo */
+.resumo-acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.resumo-acoes .input-field { width: auto; flex: 1; min-width: 170px; margin-bottom: 0; }
+.resumo-content { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .resumo-content { grid-template-columns: 1fr; } }
 
-.negativo {
-  color: #dc3545;
-}
-
-/* Estilos para o Formulário de Gastos */
-.form-gastos {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.btn-add {
-  background-color: #007bff;
-}
-
-/* Estilos para o Resumo e Gráfico */
-.resumo-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.lista-gastos-container {
-  flex: 1;
-  min-width: 250px;
-}
-
-.lista-gastos {
-  list-style: none;
-  padding: 0;
-  max-height: 250px;
-  overflow-y: auto;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 10px;
-}
-
+.lista-gastos { list-style: none; margin: 0; padding: 0; }
 .gasto-item {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  display: grid; grid-template-columns: 1.4fr .8fr .9fr .8fr auto;
+  gap: 10px; align-items: center;
+  padding: 11px 6px; border-bottom: 1px solid var(--border);
+  font-size: .92rem;
 }
-
-.gasto-item:last-child {
-  border-bottom: none;
+.gasto-item span:nth-child(2) { font-weight: 700; }
+.gasto-item span:nth-child(3) {
+  justify-self: start; font-size: .78rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(37,99,235,.1); color: var(--primary);
 }
-
+.gasto-item span:nth-child(4) { color: var(--muted); font-size: .85rem; }
+@media (max-width: 640px) {
+  .gasto-item { grid-template-columns: 1fr auto; }
+  .gasto-item span:nth-child(3), .gasto-item span:nth-child(4) { display: none; }
+}
 .total-gasto {
-  margin-top: 10px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  text-align: right;
+  margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--border);
+  display: flex; justify-content: space-between; font-size: 1.05rem;
 }
+.total-gasto span { font-weight: 800; }
 
-.grafico-container {
-  flex: 1;
-  min-width: 300px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* Assistente */
+.lista-conselhos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.conselho {
+  padding: 13px 16px; border-radius: 12px; text-align: left;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 4px solid var(--primary); line-height: 1.5; font-size: .95rem;
 }
+.conselho.alerta { border-left-color: var(--warning); }
+.conselho.perigo { border-left-color: var(--danger); background: rgba(220,38,38,.06); }
+.conselho.corte { border-left-color: #ea580c; }
+.conselho.meta { border-left-color: var(--success); }
+.conselho.ok { border-left-color: var(--success); background: rgba(22,163,74,.07); }
 
-.chart-title {
-  text-align: center;
-}
+/* Meta */
+.barra-meta { height: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 14px 0; }
+.barra-meta-preenchida { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--success), #2dd4bf); transition: width .45s ease; }
 
-.chart-wrapper {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-}
+/* Slider */
+input[type="range"] { accent-color: var(--primary); height: 28px; cursor: pointer; }
 
-/* Media Queries para responsividade */
-@media (max-width: 768px) {
-  .main-content {
-    flex-direction: column;
-  }
-}
-ul{
-    list-style: none;
-}
+.edit-button { background: transparent; color: var(--primary); border: 1.5px solid transparent; padding: 6px 12px; font-size: .85rem; }
+.edit-button:hover { border-color: var(--primary); background: rgba(37,99,235,.07); }
+
+.conselho { color: var(--text); }
+.conselho * { color: inherit; }
