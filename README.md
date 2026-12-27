@@ -4,7 +4,7 @@ Aplicativo web para controle de finanças pessoais com **assistente de economia*
 além de registrar gastos, ele analisa seus hábitos e sugere onde cortar para
 sobrar mais dinheiro no fim do mês.
 
-🔗 **Demo ao vivo:** https://dynamic-cucurucho-b86ac2.netlify.app
+🔗 **Demo ao vivo:** https://controle-de-gastos-hilton.netlify.app
 
 ## ✨ Funcionalidades
 
